@@ -10,8 +10,8 @@
   <title>Bạch Đằng 1288</title>
   <link rel="icon" href="TemplateData/favicon.png">
   <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
-  <link rel="manifest" href="TemplateData/manifest.webmanifest">
-  <link rel="stylesheet" href="TemplateData/style.css">
+  <link rel="manifest" href="TemplateData/manifest.webmanifest?v=1.0.11281311">
+  <link rel="stylesheet" href="TemplateData/style.css?v=1.0.11281311">
 </head>
 <body>
   <div id="khung">
@@ -20,11 +20,6 @@
       <img src="TemplateData/tieude.png" alt="Bạch Đằng 1288">
       <div id="thanh"><div id="thanh-day"></div></div>
       <div id="chu-tai">Đang tải trận địa… 0%</div>
-    </div>
-    <div id="xoay-ngang">
-      <div class="dien-thoai"><div class="man"></div></div>
-      <p>Xoay ngang điện thoại để chơi</p>
-      <small>Bạch Đằng 1288</small>
     </div>
     <div id="thong-bao"></div>
   </div>
@@ -43,43 +38,38 @@
       if (type != "error") setTimeout(function () { hop.removeChild(div); }, 5000);
     }
 
-    // Điện thoại: lần chạm đầu tiên xin toàn màn hình rồi khóa hướng ngang (Android Chrome làm được;
-    // iPhone không cho, khi đó lớp "Xoay ngang điện thoại" sẽ nhắc người chơi tự xoay).
+    // Điện thoại Android: lần chạm đầu tiên xin toàn màn hình (ẩn thanh địa chỉ). Chơi được cả cầm ngang lẫn cầm dọc.
+    // iPhone không cho trang web vào toàn màn hình: muốn kín màn hình thì "Thêm vào màn hình chính".
     function vaoToanManHinh() {
       var el = document.documentElement;
       var req = el.requestFullscreen || el.webkitRequestFullscreen;
-      var khoa = function () {
-        if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-      };
       if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
-        try {
-          var p = req.call(el, { navigationUI: "hide" });
-          if (p && p.then) p.then(khoa).catch(function () {}); else khoa();
-        } catch (e) { khoa(); }
-      } else khoa();
+        try { var p = req.call(el, { navigationUI: "hide" }); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
     }
     if (laDiDong) {
       document.addEventListener("touchend", vaoToanManHinh, { passive: true });
       document.addEventListener("click", vaoToanManHinh);
     }
 
+    var phienBan = "?v=" + encodeURIComponent("1.0.11281311");   // đổi theo mỗi lần build: trình duyệt không giữ bản cũ
     var buildUrl = "Build";
     var config = {
       arguments: [],
-      dataUrl: buildUrl + "/game.data.gz",
-      frameworkUrl: buildUrl + "/game.framework.js.gz",
-      codeUrl: buildUrl + "/game.wasm.gz",
+      dataUrl: buildUrl + "/game.data.gz" + phienBan,
+      frameworkUrl: buildUrl + "/game.framework.js.gz" + phienBan,
+      codeUrl: buildUrl + "/game.wasm.gz" + phienBan,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Bạch Đằng 1288",
-      productVersion: "1.0",
+      productVersion: "1.0.11281311",
       showBanner: thongBao,
     };
     // Màn hình điện thoại có mật độ điểm ảnh rất cao: giới hạn 1,5 để game chạy mượt, chữ vẫn nét
     if (laDiDong) config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
 
     var script = document.createElement("script");
-    script.src = buildUrl + "/game.loader.js";
+    script.src = buildUrl + "/game.loader.js" + phienBan;
     script.onload = function () {
       var day = document.getElementById("thanh-day"), chu = document.getElementById("chu-tai");
       createUnityInstance(canvas, config, function (progress) {

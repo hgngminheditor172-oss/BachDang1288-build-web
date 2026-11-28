@@ -11,18 +11,6 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
 #thanh-day { width: 0%; height: 100%; background: linear-gradient(90deg, #A83226, #D4AF37); transition: width .2s; }
 #chu-tai { color: #BFB5A3; font: 15px/1.4 "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .02em; }
 
-/* Lớp nhắc xoay ngang: chỉ hiện trên điện thoại / máy tính bảng đang cầm dọc */
-#xoay-ngang { display: none; position: absolute; inset: 0; z-index: 20; background: #14100E; color: #F3EFE6;
-  flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px;
-  font-family: "Segoe UI", Roboto, Arial, sans-serif; }
-#xoay-ngang p { margin: 0; font-size: 20px; font-weight: 600; padding: 0 24px; }
-#xoay-ngang small { color: #D4AF37; font-size: 14px; letter-spacing: .08em; }
-.dien-thoai { width: 56px; height: 96px; border: 4px solid #F3EFE6; border-radius: 12px; position: relative;
-  animation: xoay 1.8s ease-in-out infinite; }
-.dien-thoai .man { position: absolute; inset: 7px 5px; border-radius: 3px; background: linear-gradient(135deg, #3B6998, #A83226); }
-@keyframes xoay { 0%, 20% { transform: rotate(0deg); } 55%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
-@media (orientation: portrait) { body.di-dong #xoay-ngang { display: flex; } }
-
 /* Thông báo lỗi / cảnh báo của Unity */
 #thong-bao { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); z-index: 30; font: 14px Arial, sans-serif; }
 #thong-bao .canh-bao { background: #D4AF37; color: #231B18; padding: 8px 14px; border-radius: 6px; margin-bottom: 6px; }
