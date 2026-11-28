@@ -10,8 +10,8 @@
   <title>Bạch Đằng 1288</title>
   <link rel="icon" href="TemplateData/favicon.png">
   <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
-  <link rel="manifest" href="TemplateData/manifest.webmanifest?v=1.0.11281311">
-  <link rel="stylesheet" href="TemplateData/style.css?v=1.0.11281311">
+  <link rel="manifest" href="TemplateData/manifest.webmanifest?v=1.0.11281336">
+  <link rel="stylesheet" href="TemplateData/style.css?v=1.0.11281336">
 </head>
 <body>
   <div id="khung">
@@ -52,7 +52,7 @@
       document.addEventListener("click", vaoToanManHinh);
     }
 
-    var phienBan = "?v=" + encodeURIComponent("1.0.11281311");   // đổi theo mỗi lần build: trình duyệt không giữ bản cũ
+    var phienBan = "?v=" + encodeURIComponent("1.0.11281336");   // đổi theo mỗi lần build: trình duyệt không giữ bản cũ
     var buildUrl = "Build";
     var config = {
       arguments: [],
@@ -62,11 +62,26 @@
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Bạch Đằng 1288",
-      productVersion: "1.0.11281311",
+      productVersion: "1.0.11281336",
       showBanner: thongBao,
     };
     // Màn hình điện thoại có mật độ điểm ảnh rất cao: giới hạn 1,5 để game chạy mượt, chữ vẫn nét
-    if (laDiDong) config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (laDiDong) config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);   // giao diện nét; cảnh 3D tự vẽ ở 65% (xem Gom3DView)
+
+    // Thêm ?fps=1 vào địa chỉ để hiện bộ đếm khung hình (đo hiệu năng trên máy thật)
+    if (/[?&]fps=1/.test(location.search)) {
+      var hop = document.createElement("div");
+      hop.style.cssText = "position:fixed;left:50%;bottom:2px;transform:translateX(-50%);z-index:40;background:rgba(0,0,0,.6);color:#D4AF37;font:12px monospace;padding:2px 8px;max-width:96vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;pointer-events:none";
+      document.body.appendChild(hop);
+      var gpu = "";
+      try { var gl = document.createElement("canvas").getContext("webgl2"); var ext = gl.getExtension("WEBGL_debug_renderer_info"); gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ""; } catch (e) {}
+      var dem = 0, moc = performance.now(), cham = 0, truoc = moc;
+      (function vong(t) {
+        dem++; if (t - truoc > cham) cham = t - truoc; truoc = t;
+        if (t - moc >= 1000) { hop.textContent = Math.round(dem * 1000 / (t - moc)) + " FPS · khung chậm nhất " + Math.round(cham) + " ms · " + canvas.width + "x" + canvas.height + (gpu ? " · " + gpu : ""); dem = 0; cham = 0; moc = t; }
+        requestAnimationFrame(vong);
+      })(moc);
+    }
 
     var script = document.createElement("script");
     script.src = buildUrl + "/game.loader.js" + phienBan;
