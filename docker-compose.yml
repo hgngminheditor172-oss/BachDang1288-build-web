@@ -1,0 +1,8 @@
+services:
+  bachdang1288:
+    build: .
+    image: bachdang1288-web:1.0
+    container_name: bachdang1288-web
+    ports:
+      - "8080:80"   # đổi 8080 thành cổng bạn muốn mở trên host
+    restart: unless-stopped

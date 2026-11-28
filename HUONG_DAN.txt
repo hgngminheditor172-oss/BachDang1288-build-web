@@ -1,0 +1,25 @@
+BẠCH ĐẰNG 1288 - BẢN WEB ĐÓNG GÓI DOCKER
+
+1. Build game cho web (trên máy có Unity):
+   Unity -> menu Bạch Đằng -> Build Web (Docker).
+   Kết quả nằm trong thư mục "game" cạnh tệp này (index.html, Build, TemplateData).
+
+2. Chép cả thư mục BachDang1288-web này lên host có Docker, rồi chạy trong thư mục đó:
+   docker compose up -d --build
+   Mở trình duyệt: http://<địa-chỉ-host>:8080
+
+   Không dùng compose:
+   docker build -t bachdang1288-web:1.0 .
+   docker run -d --name bachdang1288-web -p 8080:80 --restart unless-stopped bachdang1288-web:1.0
+
+3. Chuyển image sang máy khác không cần build lại:
+   docker save bachdang1288-web:1.0 -o bachdang1288-web.tar
+   (máy kia) docker load -i bachdang1288-web.tar
+
+4. Cập nhật bản mới: build lại ở bước 1, chép thư mục game, chạy lại lệnh ở bước 2.
+
+Lưu ý:
+- Nếu đặt sau reverse proxy (Nginx Proxy Manager, Traefik, Caddy...), trỏ proxy vào cổng 8080 của host.
+- Tiến độ chơi lưu trong trình duyệt của từng người (IndexedDB), không lưu trên máy chủ.
+- Trình duyệt chỉ phát âm thanh sau cú nhấp chuột đầu tiên.
+- Nút "Thoát" trong menu không có tác dụng trên web.
